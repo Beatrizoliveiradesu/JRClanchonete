@@ -452,6 +452,45 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
   gap: 28px;
 }
+.featured-xis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-bottom: 14px;
+}
+.featured-xis-grid .dish-card-image-wrap {
+  height: 310px;
+}
+.featured-xis-grid .dish-title {
+  font-size: 1.4rem;
+}
+.featured-xis-grid .dish-price {
+  font-size: 1.5rem;
+}
+.dish-card-image-wrap.zoomable {
+  cursor: zoom-in;
+}
+.zoom-hint {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(42, 23, 15, 0.78);
+  backdrop-filter: blur(6px);
+  color: #FFF3E0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  pointer-events: none;
+  transition: var(--transition);
+}
+.dish-card-image-wrap.zoomable:hover .zoom-hint {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
 .dish-card {
   background: var(--color-bg-card);
   border-radius: var(--radius-lg);
@@ -842,6 +881,84 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .tot span:last-child { color: var(--color-primary); }
 
+/* Lightbox Modal */
+.lightbox-ov {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 10, 6, 0.88);
+  backdrop-filter: blur(6px);
+  z-index: 2500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.lightbox-ov.show { display: flex; }
+.lightbox-box {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  max-width: 780px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 2px solid var(--color-gold);
+}
+.lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(42, 23, 15, 0.86);
+  color: #FFFFFF;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: var(--transition);
+}
+.lightbox-close:hover {
+  background: var(--color-primary);
+  transform: scale(1.06);
+}
+.lightbox-img {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  background: #1A0F0A;
+  display: block;
+}
+.lightbox-caption {
+  padding: 20px 24px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.lightbox-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--color-dark);
+  margin-bottom: 4px;
+}
+.lightbox-desc {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+.lightbox-price {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
 /* Responsive */
 @media (max-width: 992px) {
   .hero-grid { grid-template-columns: 1fr; text-align: center; }
@@ -857,6 +974,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .nav-links { display: none; }
   .btn-cart-nav .cart-label { display: none; }
   .hero-main-img { height: 300px; }
+  .featured-xis-grid { grid-template-columns: 1fr; }
+  .featured-xis-grid .dish-card-image-wrap { height: 250px; }
   .dishes-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .floating-whatsapp-btn { bottom: 92px; right: 16px; width: 56px; height: 56px; }
@@ -1025,9 +1144,25 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 </a>
 
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<div class="lightbox-ov" id="lb" aria-hidden="true">
+  <div class="lightbox-box">
+    <button type="button" class="lightbox-close" id="lb-close" aria-label="Fechar foto">&times;</button>
+    <img id="lb-img" class="lightbox-img" src="" alt="">
+    <div class="lightbox-caption">
+      <div>
+        <div class="lightbox-title" id="lb-title"></div>
+        <div class="lightbox-desc" id="lb-desc"></div>
+      </div>
+      <div class="lightbox-price" id="lb-price"></div>
+    </div>
+  </div>
+</div>
 
 <script>
 const C="Pão, maionese caseira, ketchup, molho de panela, ";
+const xis=[
+["Xis da Casa na Chapa com Batata Palha",24.9,"Pão na chapa, hambúrguer, queijo, presunto, alface, tomate, milho e batata palha crocante.","xis-casa-batata-palha"],
+["Xis Frango Cremoso",26.9,"Frango desfiado cremoso, queijo derretido, milho, alface e tomate, no pão macio na chapa.","xis-frango-cremoso"]];
 const dogs=[
 ["Dog Prensado 30CM",28,C+"4 salsichas, repolho, batata palha, queijo ralado, milho, ervilha e vinagrete"],
 ["Dog Prensado",20,C+"2 salsichas, repolho, batata palha, queijo ralado, milho, ervilha, cenoura e vinagrete"],
@@ -1043,7 +1178,9 @@ function phErr(el,n){
   if(FB[n]&&!el.dataset.t){el.dataset.t=1;el.src=FB[n];}
   else{const w=el.closest(".dish-card-image-wrap");if(w)w.remove();else el.remove();}
 }
-const ph=(n,badge)=>`<div class="dish-card-image-wrap"><img src="fotos/${FOTO[n]}.jpg" alt="${n}" width="640" height="360" onerror="phErr(this,'${n}')"><span class="dish-badge">${badge}</span></div>`;
+const zoomSvg='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>';
+const phSrc=(src,n,badge,price,desc)=>`<div class="dish-card-image-wrap zoomable" data-zoom-title="${n}" data-zoom-price="${price}" data-zoom-desc="${desc}"><img src="${src}" alt="${n}" width="800" height="600" onerror="phErr(this,'${n}')"><span class="dish-badge">${badge}</span><span class="zoom-hint">${zoomSvg}Ampliar</span></div>`;
+const ph=(n,badge,price,desc)=>phSrc(`fotos/${FOTO[n]}.jpg`,n,badge,price,desc);
 const $=id=>document.getElementById(id);
 const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
 const plusSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"></path></svg>';
@@ -1052,13 +1189,17 @@ let cart=[],filter="Todos",sel={},cur=null;
 function render(){
   $("filters").innerHTML=["Todos","Dogs","Lanches","Adicionais"].map(n=>`<button type="button" class="cat-pill ${n==filter?"active":""}" data-f="${n}">${n}</button>`).join("");
   let h="";
+  if(filter=="Todos"||filter=="Lanches"){
+    h+='<h2 class="cat-heading">Xis na Chapa</h2><div class="featured-xis-grid">'+xis.map((x,i)=>`<article class="dish-card">${phSrc("fotos/"+x[3]+".jpg",x[0],"Destaque",brl(x[1]),x[2])}<div class="dish-card-body"><h3 class="dish-title">${x[0]}</h3><p class="dish-desc">${x[2]}</p><div class="dish-card-footer"><div class="dish-price-wrap"><span class="dish-price-label">Valor</span><span class="dish-price">${brl(x[1])}</span></div><button type="button" class="btn btn-primary btn-add-dish" data-add="x${i}">${plusSvg}<span>Adicionar</span></button></div></div></article>`).join("")+"</div>";
+  }
   if(filter=="Todos"||filter=="Dogs"){
-    h+='<h2 class="cat-heading">Dogs</h2><div class="dishes-grid">'+dogs.map((d,i)=>`<article class="dish-card">${ph(d[0],"Dogs")}<div class="dish-card-body"><h3 class="dish-title">${d[0]}</h3><p class="dish-desc">${d[2]}</p><div class="dish-card-footer"><div class="dish-price-wrap"><span class="dish-price-label">Valor</span><span class="dish-price">${brl(d[1])}</span></div><button type="button" class="btn btn-primary btn-add-dish" data-add="d${i}">${plusSvg}<span>Adicionar</span></button></div></div></article>`).join("")+"</div>";
+    h+='<h2 class="cat-heading">Dogs</h2><div class="dishes-grid">'+dogs.map((d,i)=>`<article class="dish-card">${ph(d[0],"Dogs",brl(d[1]),d[2])}<div class="dish-card-body"><h3 class="dish-title">${d[0]}</h3><p class="dish-desc">${d[2]}</p><div class="dish-card-footer"><div class="dish-price-wrap"><span class="dish-price-label">Valor</span><span class="dish-price">${brl(d[1])}</span></div><button type="button" class="btn btn-primary btn-add-dish" data-add="d${i}">${plusSvg}<span>Adicionar</span></button></div></div></article>`).join("")+"</div>";
   }
   if(filter=="Todos"||filter=="Lanches"){
     h+='<h2 class="cat-heading">Lanches</h2><div class="dishes-grid">'+lanches.map((l,i)=>{
       const s=sel["l"+i],p=s=="M"?l[1]:s=="G"?l[2]:l[1],lbl=s?"Tamanho "+(s=="M"?"Médio":"Grande"):"A partir de";
-      return `<article class="dish-card">${ph(l[0],"Lanches")}<div class="dish-card-body"><h3 class="dish-title">${l[0]}</h3><p class="dish-desc">Escolha o tamanho do pão.</p><div class="sz"><button type="button" class="${s=="M"?"on":""}" data-sz="l${i}|M">Médio<b>${brl(l[1])}</b></button><button type="button" class="${s=="G"?"on":""}" data-sz="l${i}|G">Grande<b>${brl(l[2])}</b></button></div><div class="warn" id="w-l${i}"></div><div class="dish-card-footer"><div class="dish-price-wrap"><span class="dish-price-label">${lbl}</span><span class="dish-price">${brl(p)}</span></div><button type="button" class="btn btn-primary btn-add-dish" data-add="l${i}">${plusSvg}<span>Adicionar</span></button></div></div></article>`;
+      const zp=s?brl(p):`${brl(l[1])} (M) · ${brl(l[2])} (G)`;
+      return `<article class="dish-card">${ph(l[0],"Lanches",zp,"Escolha o tamanho do pão.")}<div class="dish-card-body"><h3 class="dish-title">${l[0]}</h3><p class="dish-desc">Escolha o tamanho do pão.</p><div class="sz"><button type="button" class="${s=="M"?"on":""}" data-sz="l${i}|M">Médio<b>${brl(l[1])}</b></button><button type="button" class="${s=="G"?"on":""}" data-sz="l${i}|G">Grande<b>${brl(l[2])}</b></button></div><div class="warn" id="w-l${i}"></div><div class="dish-card-footer"><div class="dish-price-wrap"><span class="dish-price-label">${lbl}</span><span class="dish-price">${brl(p)}</span></div><button type="button" class="btn btn-primary btn-add-dish" data-add="l${i}">${plusSvg}<span>Adicionar</span></button></div></div></article>`;
     }).join("")+"</div>";
   }
   if(filter=="Adicionais"){
@@ -1069,12 +1210,26 @@ function render(){
 
 function item(k){
   const i=+k.slice(1);
+  if(k[0]=="x")return{nome:xis[i][0],tam:"",base:xis[i][1]};
   if(k[0]=="d")return{nome:dogs[i][0],tam:"",base:dogs[i][1]};
   const s=sel[k];
   return{nome:lanches[i][0],tam:s=="M"?"Médio":"Grande",base:s=="M"?lanches[i][1]:lanches[i][2]};
 }
 const open=h=>{$("modal").innerHTML=h;$("ov").classList.add("show");};
 const close=()=>$("ov").classList.remove("show");
+function openLb(src,title,price,desc){
+  $("lb-img").src=src;
+  $("lb-img").alt=title;
+  $("lb-title").textContent=title;
+  $("lb-price").textContent=price||"";
+  $("lb-desc").textContent=desc||"";
+  $("lb").classList.add("show");
+  $("lb").setAttribute("aria-hidden","false");
+}
+function closeLb(){
+  $("lb").classList.remove("show");
+  $("lb").setAttribute("aria-hidden","true");
+}
 
 function addModal(k){
   if(k[0]=="l"&&!sel[k]){$("w-"+k).textContent="Escolha Médio ou Grande primeiro.";return;}
@@ -1111,6 +1266,13 @@ function send(){
 }
 
 document.addEventListener("click",e=>{
+  const z=e.target.closest(".zoomable");
+  if(z){
+    const img=z.querySelector("img");
+    if(img)openLb(img.src,z.dataset.zoomTitle,z.dataset.zoomPrice,z.dataset.zoomDesc);
+    return;
+  }
+  if(e.target.id=="lb"||e.target.closest("#lb-close")){closeLb();return;}
   const t=e.target.closest("button,.ov");if(!t)return;const d=t.dataset;
   if(t.id=="ov"&&e.target.id=="ov")close();
   if(d.f){filter=d.f;render();}
@@ -1123,6 +1285,7 @@ document.addEventListener("click",e=>{
   if(t.id=="ver"||t.id=="btn-open-cart-header")cartModal();
   if(t.id=="fin")send();
 });
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){closeLb();close();}});
 
 document.addEventListener("change",e=>{
   if(e.target.closest("#modal")&&$("mt")){
