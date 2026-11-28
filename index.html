@@ -1163,9 +1163,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 <script>
 const C="Pão, maionese caseira, ketchup, molho de panela, ";
-const prensadoFrango=[
-["Prensado Frango da Casa",24.9,"Pão na chapa, hambúrguer, queijo, presunto, alface, tomate, milho e batata palha crocante.","xis-casa-batata-palha"],
-["Prensado Frango Cremoso",26.9,"Frango desfiado cremoso, queijo derretido, milho, alface e tomate, no pão macio na chapa.","xis-frango-cremoso"]];
 const dogs=[
 ["Dog Prensado 30CM",28,C+"4 salsichas, repolho, batata palha, queijo ralado, milho, ervilha e vinagrete"],
 ["Dog Prensado",20,C+"2 salsichas, repolho, batata palha, queijo ralado, milho, ervilha, cenoura e vinagrete"],
@@ -1174,9 +1171,9 @@ const dogs=[
 ["Dog Tradicional Simples",15,C+"1 salsicha, repolho, batata palha, queijo ralado, milho, ervilha, cenoura e vinagrete"]];
 const lanches=[["X Salada Econômico",12,15],["X Salada",18,20],["X Bacon",24,28],["X Calabresa",24,28],["X Egg",21,23],["X Coração",26,30],["X Frango",22,26],["X Burg",14,16]];
 const adic=[["Queijo",2],["Ovo",3],["Frango",5],["Cheddar",5],["Coração",10],["Hambúrguer",6],["Salsicha",2],["Batata Palha",2],["Calabresa",6],["Maionese Caseira",2],["Bacon",6]];
-const FOTO={"Dog Prensado 30CM":"dog-30cm","Dog Prensado":"dog-prensado","Dog Prensado Frango":"dog-frango","Dog Tradicional Duplo":"dog-duplo","Dog Tradicional Simples":"dog-simples","X Salada Econômico":"x-salada-economico","X Salada":"x-salada","X Bacon":"x-bacon","X Calabresa":"x-calabresa","X Egg":"x-egg","X Coração":"x-coracao","X Frango":"x-frango","X Burg":"x-burg"};
+const FOTO={"Dog Prensado 30CM":"dog-30cm","Dog Prensado":"xis-casa-batata-palha","Dog Prensado Frango":"xis-frango-cremoso","Dog Tradicional Duplo":"dog-duplo","Dog Tradicional Simples":"dog-simples","X Salada Econômico":"x-salada-economico","X Salada":"x-salada","X Bacon":"x-bacon","X Calabresa":"x-calabresa","X Egg":"x-egg","X Coração":"x-coracao","X Frango":"x-frango","X Burg":"x-burg"};
 const U1="https://images.unsplash.com/photo-1612392062631-94dd858cba88?auto=format&fit=crop&w=640&h=360&q=80",U2="https://images.unsplash.com/photo-1603064257174-8e5b6a5f0b1e?auto=format&fit=crop&w=640&h=360&q=80";
-const FB={"Dog Prensado 30CM":U1,"Dog Prensado":U2,"Dog Prensado Frango":U2,"Dog Tradicional Duplo":U2,"Dog Tradicional Simples":U2};
+const FB={"Dog Prensado 30CM":U1,"Dog Tradicional Duplo":U2,"Dog Tradicional Simples":U2};
 function phErr(el,n){
   if(FB[n]&&!el.dataset.t){el.dataset.t=1;el.src=FB[n];}
   else{const w=el.closest(".dish-card-image-wrap");if(w)w.remove();else el.remove();}
@@ -1190,11 +1187,8 @@ const plusSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
 let cart=[],filter="Todos",sel={},cur=null;
 
 function render(){
-  $("filters").innerHTML=["Todos","Prensado Frango","Dogs","Lanches","Adicionais"].map(n=>`<button type="button" class="cat-pill ${n==filter?"active":""}" data-f="${n}">${n}</button>`).join("");
+  $("filters").innerHTML=["Todos","Dogs","Lanches","Adicionais"].map(n=>`<button type="button" class="cat-pill ${n==filter?"active":""}" data-f="${n}">${n}</button>`).join("");
   let h="";
-  if(filter=="Todos"||filter=="Prensado Frango"){
-    h+='<h2 class="cat-heading">Prensado Frango</h2><div class="featured-xis-grid">'+prensadoFrango.map((x,i)=>`<article class="dish-card">${phSrc("fotos/"+x[3]+".jpg",x[0],"Prensado Frango",brl(x[1]),x[2])}<div class="dish-card-body"><h3 class="dish-title">${x[0]}</h3><p class="dish-desc">${x[2]}</p><div class="dish-card-footer"><div class="dish-price-wrap"><span class="dish-price-label">Valor</span><span class="dish-price">${brl(x[1])}</span></div><button type="button" class="btn btn-primary btn-add-dish" data-add="p${i}">${plusSvg}<span>Adicionar</span></button></div></div></article>`).join("")+"</div>";
-  }
   if(filter=="Todos"||filter=="Dogs"){
     h+='<h2 class="cat-heading">Dogs</h2><div class="dishes-grid">'+dogs.map((d,i)=>`<article class="dish-card">${ph(d[0],"Dogs",brl(d[1]),d[2])}<div class="dish-card-body"><h3 class="dish-title">${d[0]}</h3><p class="dish-desc">${d[2]}</p><div class="dish-card-footer"><div class="dish-price-wrap"><span class="dish-price-label">Valor</span><span class="dish-price">${brl(d[1])}</span></div><button type="button" class="btn btn-primary btn-add-dish" data-add="d${i}">${plusSvg}<span>Adicionar</span></button></div></div></article>`).join("")+"</div>";
   }
@@ -1213,7 +1207,6 @@ function render(){
 
 function item(k){
   const i=+k.slice(1);
-  if(k[0]=="p")return{nome:prensadoFrango[i][0],tam:"",base:prensadoFrango[i][1]};
   if(k[0]=="d")return{nome:dogs[i][0],tam:"",base:dogs[i][1]};
   const s=sel[k];
   return{nome:lanches[i][0],tam:s=="M"?"Médio":"Grande",base:s=="M"?lanches[i][1]:lanches[i][2]};
