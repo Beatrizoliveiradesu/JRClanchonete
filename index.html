@@ -459,7 +459,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   margin-bottom: 14px;
 }
 .featured-xis-grid .dish-card-image-wrap {
-  height: 310px;
+  height: 320px;
 }
 .featured-xis-grid .dish-title {
   font-size: 1.4rem;
@@ -974,11 +974,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .nav-links { display: none; }
   .btn-cart-nav .cart-label { display: none; }
   .hero-main-img { height: 300px; }
-  .featured-xis-grid { grid-template-columns: 1fr; }
-  .featured-xis-grid .dish-card-image-wrap { height: 250px; }
+  .featured-xis-grid { gap: 16px; }
+  .featured-xis-grid .dish-card-image-wrap { height: 240px; }
   .dishes-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .floating-whatsapp-btn { bottom: 92px; right: 16px; width: 56px; height: 56px; }
+}
+@media (max-width: 560px) {
+  .featured-xis-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -1160,9 +1163,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 <script>
 const C="Pão, maionese caseira, ketchup, molho de panela, ";
-const xis=[
-["Xis da Casa na Chapa com Batata Palha",24.9,"Pão na chapa, hambúrguer, queijo, presunto, alface, tomate, milho e batata palha crocante.","xis-casa-batata-palha"],
-["Xis Frango Cremoso",26.9,"Frango desfiado cremoso, queijo derretido, milho, alface e tomate, no pão macio na chapa.","xis-frango-cremoso"]];
+const prensadoFrango=[
+["Prensado Frango da Casa",24.9,"Pão na chapa, hambúrguer, queijo, presunto, alface, tomate, milho e batata palha crocante.","xis-casa-batata-palha"],
+["Prensado Frango Cremoso",26.9,"Frango desfiado cremoso, queijo derretido, milho, alface e tomate, no pão macio na chapa.","xis-frango-cremoso"]];
 const dogs=[
 ["Dog Prensado 30CM",28,C+"4 salsichas, repolho, batata palha, queijo ralado, milho, ervilha e vinagrete"],
 ["Dog Prensado",20,C+"2 salsichas, repolho, batata palha, queijo ralado, milho, ervilha, cenoura e vinagrete"],
@@ -1187,10 +1190,10 @@ const plusSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
 let cart=[],filter="Todos",sel={},cur=null;
 
 function render(){
-  $("filters").innerHTML=["Todos","Dogs","Lanches","Adicionais"].map(n=>`<button type="button" class="cat-pill ${n==filter?"active":""}" data-f="${n}">${n}</button>`).join("");
+  $("filters").innerHTML=["Todos","Prensado Frango","Dogs","Lanches","Adicionais"].map(n=>`<button type="button" class="cat-pill ${n==filter?"active":""}" data-f="${n}">${n}</button>`).join("");
   let h="";
-  if(filter=="Todos"||filter=="Lanches"){
-    h+='<h2 class="cat-heading">Xis na Chapa</h2><div class="featured-xis-grid">'+xis.map((x,i)=>`<article class="dish-card">${phSrc("fotos/"+x[3]+".jpg",x[0],"Destaque",brl(x[1]),x[2])}<div class="dish-card-body"><h3 class="dish-title">${x[0]}</h3><p class="dish-desc">${x[2]}</p><div class="dish-card-footer"><div class="dish-price-wrap"><span class="dish-price-label">Valor</span><span class="dish-price">${brl(x[1])}</span></div><button type="button" class="btn btn-primary btn-add-dish" data-add="x${i}">${plusSvg}<span>Adicionar</span></button></div></div></article>`).join("")+"</div>";
+  if(filter=="Todos"||filter=="Prensado Frango"){
+    h+='<h2 class="cat-heading">Prensado Frango</h2><div class="featured-xis-grid">'+prensadoFrango.map((x,i)=>`<article class="dish-card">${phSrc("fotos/"+x[3]+".jpg",x[0],"Prensado Frango",brl(x[1]),x[2])}<div class="dish-card-body"><h3 class="dish-title">${x[0]}</h3><p class="dish-desc">${x[2]}</p><div class="dish-card-footer"><div class="dish-price-wrap"><span class="dish-price-label">Valor</span><span class="dish-price">${brl(x[1])}</span></div><button type="button" class="btn btn-primary btn-add-dish" data-add="p${i}">${plusSvg}<span>Adicionar</span></button></div></div></article>`).join("")+"</div>";
   }
   if(filter=="Todos"||filter=="Dogs"){
     h+='<h2 class="cat-heading">Dogs</h2><div class="dishes-grid">'+dogs.map((d,i)=>`<article class="dish-card">${ph(d[0],"Dogs",brl(d[1]),d[2])}<div class="dish-card-body"><h3 class="dish-title">${d[0]}</h3><p class="dish-desc">${d[2]}</p><div class="dish-card-footer"><div class="dish-price-wrap"><span class="dish-price-label">Valor</span><span class="dish-price">${brl(d[1])}</span></div><button type="button" class="btn btn-primary btn-add-dish" data-add="d${i}">${plusSvg}<span>Adicionar</span></button></div></div></article>`).join("")+"</div>";
@@ -1210,7 +1213,7 @@ function render(){
 
 function item(k){
   const i=+k.slice(1);
-  if(k[0]=="x")return{nome:xis[i][0],tam:"",base:xis[i][1]};
+  if(k[0]=="p")return{nome:prensadoFrango[i][0],tam:"",base:prensadoFrango[i][1]};
   if(k[0]=="d")return{nome:dogs[i][0],tam:"",base:dogs[i][1]};
   const s=sel[k];
   return{nome:lanches[i][0],tam:s=="M"?"Médio":"Grande",base:s=="M"?lanches[i][1]:lanches[i][2]};
