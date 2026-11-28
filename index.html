@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JRC Lanchonete</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--y:#FFC700;--k:#111;--g:#F5F5F5;--r:#D62828;--t:#6b6b6b;--bg:#fff;--card:#fff;--bd:#e3e3e3;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#fff;--card:#fff}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--g);color:var(--k);font-family:Inter,Poppins,system-ui,Arial,sans-serif;font-size:15px;line-height:1.45;overflow-x:hidden;padding-bottom:110px;-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:var(--k);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{color:var(--y);font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+.logo small{color:#fff;font-weight:500;font-size:.8rem;margin-left:8px;opacity:.8}
+.hbtn{background:var(--y);color:var(--k);border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem}
+.hero{position:relative;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.78)),url("fotos/hero.jpg") center 40%/cover no-repeat #111;color:#fff;overflow:hidden}
+
+.hero .wrap{position:relative;z-index:1;padding-top:44px;padding-bottom:44px}
+.hero h1{margin:0 0 10px;font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.12;font-weight:800;max-width:560px;overflow-wrap:anywhere}
+.hero p{margin:0 0 22px;color:#ddd;max-width:480px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:13px 20px;font-weight:700;font-size:.95rem;text-decoration:none;margin:0 8px 8px 0}
+.by{background:var(--y);color:var(--k)}.bg{background:#25D366;color:#fff}.bk{background:var(--k);color:#fff}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:18px 16px 6px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.f{flex:none;background:#fff;color:var(--k);border:1.5px solid var(--bd);border-radius:999px;padding:9px 18px;font-weight:600;font-size:.9rem}
+.f.on{background:var(--k);color:#fff;border-color:var(--k)}
+h2{font-size:1.25rem;font-weight:800;margin:26px 0 14px}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.07);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.ph{display:block;width:100%;height:180px;object-fit:cover;border-radius:16px 16px 0 0}
+.img{height:180px;display:flex;align-items:center;justify-content:center;font-size:68px;background:linear-gradient(135deg,#FFF1BF,#FFD35C)}
+.img.l{background:linear-gradient(135deg,#FFE3D6,#FFB98F)}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.body h3{margin:0;font-size:1.05rem;font-weight:700;overflow-wrap:anywhere}
+.body p{margin:0;color:var(--t);font-size:.85rem;overflow-wrap:anywhere;flex:1}
+.price{color:var(--r);font-weight:800;font-size:1.15rem}
+.sz{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sz button{background:#fff;border:1.5px solid var(--bd);border-radius:10px;padding:9px 6px;font-weight:600;font-size:.82rem;color:var(--k)}
+.sz button b{display:block;color:var(--r);font-size:.9rem}
+.sz button.on{background:var(--k);color:#fff;border-color:var(--k)}
+.sz button.on b{color:var(--y)}
+.add{width:100%;background:var(--k);color:#fff;border:0;border-radius:12px;padding:12px;font-weight:700;font-size:.95rem}
+.warn{color:var(--r);font-size:.8rem;font-weight:600;min-height:0}
+.ad{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.ad span{font-weight:600}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--k);color:#fff;border-radius:18px;padding:10px 10px 10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:640px;margin:0 auto;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.bar .l{background:none;border:0;color:#fff;text-align:left;padding:0}
+.bar small{display:block;color:#bbb;font-size:.75rem}
+.bar strong{font-size:1.15rem}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.ov.show{display:flex}
+.modal{background:#fff;width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+@media(min-width:640px){.ov{align-items:center}.modal{border-radius:20px}}
+.modal h3{margin:0 0 4px;font-size:1.15rem;font-weight:800}
+.modal .sub{color:var(--t);font-size:.85rem;margin-bottom:12px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee;cursor:pointer}
+.opt input{appearance:none;width:22px;height:22px;border:2px solid #bbb;border-radius:7px;flex:none;display:grid;place-items:center;margin:0}
+.opt input:checked{background:var(--k);border-color:var(--k)}
+.opt input:checked::after{content:"✓";color:var(--y);font-size:14px;font-weight:800}
+.opt span{flex:1;font-weight:500}.opt b{color:var(--r)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee;font-size:.9rem}
+.row small{display:block;color:var(--t)}
+.row button{background:none;border:0;color:var(--r);font-weight:700;padding:0 0 0 8px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin:14px 0}
+.x{width:100%;background:#fff;border:1.5px solid var(--bd);border-radius:12px;padding:11px;margin-top:8px;font-weight:600}
+footer{background:var(--k);color:#ddd;padding:28px 0 130px;margin-top:36px;font-size:.9rem}
+footer .logo{display:block;margin-bottom:10px}
+footer a{color:var(--y);text-decoration:none;font-weight:600}
+footer div{margin:4px 0;overflow-wrap:anywhere}
+</style></head><body>
+<header><div class="wrap"><span class="logo">JRC<small>Lanchonete</small></span><a class="hbtn" href="https://wa.me/5548996205940" target="_blank" rel="noopener">WhatsApp</a></div></header>
+<section class="hero"><div class="wrap">
+<h1>JRC Lanchonete: Hambúrguer, Dog &amp; Porções</h1>
+<p>Palhoça - SC · Terça à Domingo</p>
+<a class="btn by" href="#menu">Ver Cardápio</a><a class="btn bg" href="https://wa.me/5548996205940" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+</div></section>
+<div class="filters" id="filters"></div>
+<main class="wrap" id="menu"></main>
+<footer><div class="wrap">
+<span class="logo">JRC Lanchonete</span>
+<div>WhatsApp: <a href="https://wa.me/5548996205940">(48) 99620-5940</a></div>
+<div>PIX: 48 98418-8182 - Rosana Benedetti</div>
+<div>Instagram: <a href="https://instagram.com/jrc_lanchonete">@jrc_lanchonete</a></div>
+</div></footer>
+<div class="bar"><button class="l" id="ver"><small><span id="cnt">0</span> itens · ver carrinho</small><strong id="tot">R$ 0,00</strong></button><button class="btn by" id="fin" style="margin:0">Finalizar</button></div>
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<script>
+const C="Pão, maionese caseira, ketchup, molho de panela, ";
+const dogs=[
+["Dog Prensado 30CM",28,C+"4 salsichas, repolho, batata palha, queijo ralado, milho, ervilha e vinagrete"],
+["Dog Prensado",20,C+"2 salsichas, repolho, batata palha, queijo ralado, milho, ervilha, cenoura e vinagrete"],
+["Dog Prensado Frango",22,C+"1 salsicha, frango, repolho, batata palha, queijo ralado, milho, ervilha, cenoura e vinagrete"],
+["Dog Tradicional Duplo",16,C+"2 salsichas, repolho, batata palha, queijo ralado, milho, ervilha, cenoura e vinagrete"],
+["Dog Tradicional Simples",15,C+"1 salsicha, repolho, batata palha, queijo ralado, milho, ervilha, cenoura e vinagrete"]];
+const lanches=[["X Salada Econômico",12,15],["X Salada",18,20],["X Bacon",24,28],["X Calabresa",24,28],["X Egg",21,23],["X Coração",26,30],["X Frango",22,26],["X Burg",14,16]];
+const adic=[["Queijo",2],["Ovo",3],["Frango",5],["Cheddar",5],["Coração",10],["Hambúrguer",6],["Salsicha",2],["Batata Palha",2],["Calabresa",6],["Maionese Caseira",2],["Bacon",6]];
+const FOTO={"Dog Prensado 30CM":"dog-30cm","Dog Prensado":"dog-prensado","Dog Prensado Frango":"dog-frango","Dog Tradicional Duplo":"dog-duplo","Dog Tradicional Simples":"dog-simples","X Salada Econômico":"x-salada-economico","X Salada":"x-salada","X Bacon":"x-bacon","X Calabresa":"x-calabresa","X Egg":"x-egg","X Coração":"x-coracao","X Frango":"x-frango","X Burg":"x-burg"};
+const U1="https://images.unsplash.com/photo-1612392062631-94dd858cba88?auto=format&fit=crop&w=640&h=360&q=80",U2="https://images.unsplash.com/photo-1603064257174-8e5b6a5f0b1e?auto=format&fit=crop&w=640&h=360&q=80";
+const FB={"Dog Prensado 30CM":U1,"Dog Prensado":U2,"Dog Prensado Frango":U2,"Dog Tradicional Duplo":U2,"Dog Tradicional Simples":U2};
+function phErr(el,n){if(FB[n]&&!el.dataset.t){el.dataset.t=1;el.src=FB[n]}else el.remove()}
+const ph=n=>`<img class="ph" src="fotos/${FOTO[n]}.jpg" alt="${n}" width="640" height="360" onerror="phErr(this,'${n}')">`;
+const $=id=>document.getElementById(id);
+const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
+let cart=[],filter="Todos",sel={},cur=null;
+function render(){
+ $("filters").innerHTML=["Todos","Dogs","Lanches","Adicionais"].map(n=>`<button class="f ${n==filter?"on":""}" data-f="${n}">${n}</button>`).join("");
+ let h="";
+ if(filter=="Todos"||filter=="Dogs")h+="<h2>Dogs</h2><div class='grid'>"+dogs.map((d,i)=>`<article class="card">${ph(d[0])}<div class="body"><h3>${d[0]}</h3><p>${d[2]}</p><div class="price">${brl(d[1])}</div><button class="add" data-add="d${i}">Adicionar</button></div></article>`).join("")+"</div>";
+ if(filter=="Todos"||filter=="Lanches")h+="<h2>Lanches</h2><div class='grid'>"+lanches.map((l,i)=>{const s=sel["l"+i];return `<article class="card">${ph(l[0])}<div class="body"><h3>${l[0]}</h3><p>Escolha o tamanho do pão.</p><div class="sz"><button class="${s=="M"?"on":""}" data-sz="l${i}|M">Médio<b>${brl(l[1])}</b></button><button class="${s=="G"?"on":""}" data-sz="l${i}|G">Grande<b>${brl(l[2])}</b></button></div><div class="warn" id="w-l${i}"></div><button class="add" data-add="l${i}">Adicionar</button></div></article>`}).join("")+"</div>";
+ if(filter=="Adicionais")h+="<h2>Adicionais</h2><div class='grid'>"+adic.map(a=>`<article class="card ad"><span>${a[0]}</span><div class="price">+${brl(a[1])}</div></article>`).join("")+"</div><p style='color:#6b6b6b;font-size:.85rem'>Escolha os adicionais ao clicar em Adicionar em um dog ou lanche.</p>";
+ $("menu").innerHTML=h;
+}
+function item(k){const i=+k.slice(1);if(k[0]=="d")return{nome:dogs[i][0],tam:"",base:dogs[i][1]};const s=sel[k];return{nome:lanches[i][0],tam:s=="M"?"Médio":"Grande",base:s=="M"?lanches[i][1]:lanches[i][2]}}
+const open=h=>{$("modal").innerHTML=h;$("ov").classList.add("show")};
+const close=()=>$("ov").classList.remove("show");
+function addModal(k){
+ if(k[0]=="l"&&!sel[k]){$("w-"+k).textContent="Escolha Médio ou Grande primeiro.";return}
+ cur=k;const it=item(k);
+ open(`<h3>${it.nome}${it.tam?" · "+it.tam:""}</h3><div class="sub">Quer algum adicional?</div>`+adic.map((a,j)=>`<label class="opt"><input type="checkbox" data-j="${j}"><span>${a[0]}</span><b>+${brl(a[1])}</b></label>`).join("")+`<div class="tot"><span>Total</span><span id="mt">${brl(it.base)}</span></div><button class="btn bk" style="width:100%;margin:0" data-confirm="1">Adicionar ao carrinho</button><button class="x" data-close="1">Cancelar</button>`);
+}
+function confirmAdd(){
+ const it=item(cur),ex=[...document.querySelectorAll("#modal input:checked")].map(c=>adic[+c.dataset.j]);
+ const preco=it.base+ex.reduce((s,e)=>s+e[1],0),key=it.nome+it.tam+ex.map(e=>e[0]).join();
+ const ja=cart.find(c=>c.key==key);ja?ja.qtd++:cart.push({key,nome:it.nome,tam:it.tam,ex:ex.map(e=>e[0]),preco,qtd:1});
+ close();upd();
+}
+const total=()=>cart.reduce((s,c)=>s+c.preco*c.qtd,0);
+function upd(){$("cnt").textContent=cart.reduce((s,c)=>s+c.qtd,0);$("tot").textContent=brl(total())}
+function cartModal(){
+ open(`<h3>Seu carrinho</h3>`+(cart.length?cart.map((c,i)=>`<div class="row"><div>${c.qtd}x ${c.nome}${c.tam?" ("+c.tam+")":""}${c.ex.length?"<small>+ "+c.ex.join(", ")+"</small>":""}</div><div>${brl(c.preco*c.qtd)}<button data-rm="${i}">Remover</button></div></div>`).join("")+`<div class="tot"><span>Total</span><span>${brl(total())}</span></div><button class="btn by" style="width:100%;margin:0" data-send="1">Finalizar no WhatsApp</button>`:`<div class="sub">Carrinho vazio.</div>`)+`<button class="x" data-close="1">Fechar</button>`);
+}
+function send(){
+ if(!cart.length){cartModal();return}
+ const m="*Pedido JRC Lanchonete*\n\n"+cart.map(c=>`${c.qtd}x ${c.nome}${c.tam?" - "+c.tam:""}${c.ex.length?"\n   Adicionais: "+c.ex.join(", "):""}\n   ${brl(c.preco*c.qtd)}`).join("\n")+"\n\n*Total: "+brl(total())+"*";
+ window.open("https://wa.me/5548996205940?text="+encodeURIComponent(m),"_blank");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,.ov");if(!t)return;const d=t.dataset;
+ if(t.id=="ov"&&e.target.id=="ov")close();
+ if(d.f){filter=d.f;render()}
+ if(d.sz){const[k,s]=d.sz.split("|");sel[k]=s;const y=scrollY;render();scrollTo(0,y)}
+ if(d.add)addModal(d.add);
+ if(d.confirm)confirmAdd();
+ if(d.close)close();
+ if(d.rm){cart.splice(+d.rm,1);upd();cartModal()}
+ if(d.send)send();
+ if(t.id=="ver")cartModal();
+ if(t.id=="fin")send();
+});
+document.addEventListener("change",e=>{if(e.target.closest("#modal")&&$("mt")){const it=item(cur);$("mt").textContent=brl(it.base+[...document.querySelectorAll("#modal input:checked")].reduce((s,c)=>s+adic[+c.dataset.j][1],0))}});
+render();upd();
+</script></body></html>
