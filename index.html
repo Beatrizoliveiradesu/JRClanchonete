@@ -449,7 +449,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .dishes-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 28px;
 }
 .featured-xis-grid {
@@ -983,19 +983,59 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 @media (max-width: 560px) {
   .featured-xis-grid { grid-template-columns: 1fr; }
 }
+
+/* ===== Ajustes JRC ===== */
+.bar{display:none}.bar.show{display:flex}
+.floating-whatsapp-btn{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+body.has-bar .floating-whatsapp-btn{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+body.has-bar .site-footer{padding-bottom:150px}
+.st{display:inline-flex;align-items:center;gap:8px;padding:3px 12px 3px 10px;border-radius:9999px;font-weight:800;font-size:.82rem;white-space:nowrap}
+.st .dot{width:9px;height:9px;border-radius:50%;background:currentColor;position:relative;flex-shrink:0}
+.st .dot::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid currentColor;opacity:.7;animation:pulse 1.8s infinite}
+.st.open{background:#DCFCE7;color:#15803D}
+.st.closed{background:#FEE2E2;color:#B91C1C}
+.st.closed .dot::after{animation:none;opacity:0}
+.top-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.top-addr{color:#E6D8D0;font-weight:600}
+.top-addr:hover{color:#fff}
+.hero-info{display:flex;flex-direction:column;gap:8px;align-items:inherit;color:var(--color-text-muted);font-size:1.02rem}
+.footer-links li{overflow-wrap:anywhere}
+.btn-pix{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.25);margin-top:12px}
+.btn-pix:hover{background:var(--color-gold);color:var(--color-dark);border-color:var(--color-gold)}
+.footer-grid{grid-template-columns:1.3fr 1fr 1fr 1fr}
+@media(max-width:992px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr}}
+.dish-card,.dish-card-body{min-width:0}
+.ci{padding:14px 0;border-bottom:1px solid var(--color-border)}
+.ci-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ci-h strong{font-size:.95rem;color:var(--color-dark)}
+.ci-l{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;color:var(--color-text-muted);margin-top:4px}
+.ci-s{display:flex;justify-content:space-between;font-weight:800;margin-top:8px;color:var(--color-dark)}
+.qty{display:inline-flex;align-items:center;gap:4px;background:var(--color-bg-warm);border-radius:9999px;padding:2px;flex-shrink:0}
+.qty button{width:32px;height:32px;border-radius:50%;background:#fff;border:1.5px solid var(--color-border);font-size:1.2rem;font-weight:800;color:var(--color-primary);line-height:1}
+.qty span{min-width:24px;text-align:center;font-weight:800}
+.obs,.fld input,.fld textarea{width:100%;font:inherit;font-size:1rem;padding:10px 12px;border:1.5px solid var(--color-border);border-radius:var(--radius-sm);background:#fff;color:var(--color-text)}
+.obs{margin-top:10px;font-size:.9rem}
+.fld{display:block;margin-bottom:12px;font-weight:700;font-size:.85rem;color:var(--color-dark)}
+.fld input,.fld textarea{margin-top:6px;font-weight:500}
+.fld[hidden]{display:none}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-bottom:12px}
+.seg button{padding:11px 6px;border:1.5px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);font-weight:700;font-size:.88rem;color:var(--color-dark)}
+.seg button.on{background:var(--color-primary-light);border-color:var(--color-primary)}
+.ck h4{font-family:var(--font-serif);margin:18px 0 10px;color:var(--color-dark)}
+.err{color:#B91C1C;font-weight:700;font-size:.85rem;min-height:1.2em;margin-bottom:8px}
+.modal input:focus,.modal textarea:focus{outline:2px solid var(--color-primary);outline-offset:1px}
 </style>
 </head>
 <body>
 
 <div class="top-announcement">
   <div class="container top-announcement-inner">
-    <div class="status-indicator-wrap">
-      <span class="status-indicator"></span>
-      <span>Palhoça - SC · Terça à Domingo</span>
+    <div class="top-left">
+      <span class="st open" data-st><i class="dot"></i><b>Aberto agora</b></span>
+      <span>Terça à Domingo • 18h às 01h</span>
     </div>
-    <div class="top-links">
-      <a href="https://instagram.com/jrc_lanchonete" target="_blank" rel="noopener noreferrer" class="top-link-item">@jrc_lanchonete</a>
-    </div>
+    <a class="top-addr" href="https://www.google.com/maps/search/?api=1&query=Av.+Bom+Jesus+de+Nazar%C3%A9%2C+652+-+Aririu%2C+Palho%C3%A7a+-+SC" target="_blank" rel="noopener noreferrer">Av. Bom Jesus de Nazaré, 652 - Aririu, Palhoça - SC</a>
   </div>
 </div>
 
@@ -1013,19 +1053,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         <span class="brand-subtitle">Hambúrguer, Dog &amp; Porções</span>
       </div>
     </a>
-
     <nav class="nav-links">
       <a href="#cardapio" class="nav-link">Cardápio</a>
       <a href="#contato" class="nav-link">Contato &amp; PIX</a>
     </nav>
-
     <div class="nav-actions">
-      <button class="btn-cart-nav" id="btn-open-cart-header" type="button" aria-label="Abrir carrinho">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <path d="M16 10a4 4 0 0 1-8 0"></path>
-        </svg>
+      <button class="btn-cart-nav" id="btn-open-cart-header" type="button" aria-label="Abrir sacola">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
         <span class="cart-label">Sacola</span>
         <span class="cart-count-badge empty" id="cnt-nav">0</span>
       </button>
@@ -1038,39 +1072,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   <div class="container">
     <div class="hero-grid">
       <div class="hero-content">
-        <a href="https://instagram.com/jrc_lanchonete" target="_blank" rel="noopener noreferrer" class="hero-instagram-badge">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-          <span>@jrc_lanchonete</span>
-        </a>
-
+        <a href="https://instagram.com/jrc_lanchonete" target="_blank" rel="noopener noreferrer" class="hero-instagram-badge"><span>@jrc_lanchonete</span></a>
         <h1 class="hero-title">JRC Lanchonete: <span class="highlight">Hambúrguer, Dog &amp; Porções</span></h1>
-        <p class="hero-description">Palhoça - SC · Terça à Domingo</p>
-
+        <div class="hero-info">
+          <span class="st open" data-st><i class="dot"></i><b>Aberto agora</b></span>
+          <span>Av. Bom Jesus de Nazaré, 652 - Aririu, Palhoça - SC</span>
+          <span>Terça à Domingo • 18h às 01h</span>
+        </div>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="#cardapio">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M12 5v14M5 12h14"></path>
-            </svg>
-            <span>Ver Cardápio</span>
-          </a>
-          <a class="btn btn-secondary btn-lg" href="https://wa.me/5548996205940" target="_blank" rel="noopener noreferrer">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" color="#25D366">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.77.899 2.796.899 3.181 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.768-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.07-1.782-.406-1.378-.57-2.272-1.97-2.34-2.062-.069-.092-.556-.741-.556-1.411 0-.671.351-.999.476-1.13.125-.131.272-.164.363-.164.091 0 .182.001.261.005.083.004.195-.031.305.234.114.275.39 1.015.424 1.085.034.07.057.151.011.242-.046.091-.069.148-.138.227-.069.08-.145.178-.207.239-.069.068-.141.142-.061.279.08.137.356.587.763.95 1.037.925 1.233.992 1.391.884.093-.064.398-.464.504-.623.106-.159.213-.133.356-.08.143.053.908.428 1.064.506.156.078.261.117.299.182.038.065.038.377-.106.782z"></path>
-            </svg>
-            <span>Pedir no WhatsApp</span>
-          </a>
+          <a class="btn btn-primary btn-lg" href="#cardapio"><span>Ver Cardápio</span></a>
+          <a class="btn btn-whatsapp btn-lg" href="https://wa.me/5548996205940" target="_blank" rel="noopener noreferrer"><span>Pedir no WhatsApp</span></a>
         </div>
       </div>
-
-      <div class="hero-visual">
-        <div class="hero-card-frame">
-          <img src="fotos/hero.jpg" alt="JRC Lanchonete" class="hero-main-img">
-        </div>
-      </div>
+      <div class="hero-visual"><div class="hero-card-frame"><img src="fotos/hero.jpg" alt="JRC Lanchonete" class="hero-main-img"></div></div>
     </div>
   </div>
 </section>
@@ -1080,7 +1094,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     <div class="menu-header">
       <span class="section-tag">Cardápio</span>
       <h2 class="section-title">JRC Lanchonete</h2>
-      <p class="section-subtitle">Palhoça - SC · Terça à Domingo</p>
+      <p class="section-subtitle">Terça à Domingo • 18h às 01h</p>
     </div>
     <div class="categories-slider" id="filters"></div>
     <main id="menu"></main>
@@ -1091,59 +1105,47 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="brand-avatar" style="width:44px;height:44px" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
-              <circle cx="18" cy="18" r="16" stroke="#D9531E" stroke-width="1.5" stroke-dasharray="3 2"/>
-              <text x="18" y="22" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="13" fill="#2A170F">JRC</text>
-            </svg>
-          </div>
-          <span class="brand-title" style="font-size:1.3rem">JRC Lanchonete</span>
-        </div>
-        <p>Hambúrguer, Dog &amp; Porções · Palhoça - SC · Terça à Domingo</p>
-        <a href="https://instagram.com/jrc_lanchonete" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;color:var(--color-gold);font-weight:700">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-          @jrc_lanchonete
-        </a>
+        <span class="brand-title" style="font-size:1.3rem">JRC Lanchonete</span>
+        <p>Hambúrguer, Dog &amp; Porções</p>
+        <a href="https://instagram.com/jrc_lanchonete" target="_blank" rel="noopener noreferrer" style="color:var(--color-gold);font-weight:700">@jrc_lanchonete</a>
       </div>
-
+      <div>
+        <h4 class="footer-title">Onde &amp; quando</h4>
+        <ul class="footer-links">
+          <li>Av. Bom Jesus de Nazaré, 652 - Aririu, Palhoça - SC</li>
+          <li>Terça à Domingo • 18h às 01h</li>
+          <li><span class="st open" data-st><i class="dot"></i><b>Aberto agora</b></span></li>
+        </ul>
+      </div>
       <div>
         <h4 class="footer-title">Contato</h4>
         <ul class="footer-links">
           <li>WhatsApp: <a href="https://wa.me/5548996205940" target="_blank" rel="noopener noreferrer">(48) 99620-5940</a></li>
-          <li>Instagram: <a href="https://instagram.com/jrc_lanchonete" target="_blank" rel="noopener noreferrer">@jrc_lanchonete</a></li>
         </ul>
       </div>
-
       <div>
         <h4 class="footer-title">PIX</h4>
-        <span class="payment-badge">48 98418-8182 - Rosana Benedetti</span>
+        <span class="payment-badge">48 98418-8182 - Rosana Benedetti</span><br>
+        <button type="button" class="btn btn-pix btn-sm" id="pix-copy" data-pix="1">Copiar chave PIX</button>
       </div>
     </div>
-
     <div class="footer-bottom">
       <p>JRC Lanchonete</p>
-      <p>Palhoça - SC · Terça à Domingo</p>
+      <p>Terça à Domingo • 18h às 01h</p>
     </div>
   </div>
 </footer>
 
-<div class="bar">
+<div class="bar" id="bar">
   <button class="l" id="ver" type="button">
-    <small><span id="cnt">0</span> itens · ver carrinho</small>
+    <small><span id="cnt">0 itens</span> · ver sacola</small>
     <strong id="tot">R$ 0,00</strong>
   </button>
   <button class="btn btn-primary btn-sm" id="fin" type="button" style="margin:0;padding:10px 20px">Finalizar</button>
 </div>
 
 <a href="https://wa.me/5548996205940" target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" id="floating-whatsapp-btn" aria-label="Falar no WhatsApp">
-  <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.77.899 2.796.899 3.181 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.768-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.07-1.782-.406-1.378-.57-2.272-1.97-2.34-2.062-.069-.092-.556-.741-.556-1.411 0-.671.351-.999.476-1.13.125-.131.272-.164.363-.164.091 0 .182.001.261.005.083.004.195-.031.305.234.114.275.39 1.015.424 1.085.034.07.057.151.011.242-.046.091-.069.148-.138.227-.069.08-.145.178-.207.239-.069.068-.141.142-.061.279.08.137.356.587.763.95 1.037.925 1.233.992 1.391.884.093-.064.398-.464.504-.623.106-.159.213-.133.356-.08.143.053.908.428 1.064.506.156.078.261.117.299.182.038.065.038.377-.106.782z"></path>
-  </svg>
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.77.899 2.796.899 3.181 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.768-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.07-1.782-.406-1.378-.57-2.272-1.97-2.34-2.062-.069-.092-.556-.741-.556-1.411 0-.671.351-.999.476-1.13.125-.131.272-.164.363-.164.091 0 .182.001.261.005.083.004.195-.031.305.234.114.275.39 1.015.424 1.085.034.07.057.151.011.242-.046.091-.069.148-.138.227-.069.08-.145.178-.207.239-.069.068-.141.142-.061.279.08.137.356.587.763.95 1.037.925 1.233.992 1.391.884.093-.064.398-.464.504-.623.106-.159.213-.133.356-.08.143.053.908.428 1.064.506.156.078.261.117.299.182.038.065.038.377-.106.782z"></path></svg>
 </a>
 
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -1152,16 +1154,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     <button type="button" class="lightbox-close" id="lb-close" aria-label="Fechar foto">&times;</button>
     <img id="lb-img" class="lightbox-img" src="" alt="">
     <div class="lightbox-caption">
-      <div>
-        <div class="lightbox-title" id="lb-title"></div>
-        <div class="lightbox-desc" id="lb-desc"></div>
-      </div>
+      <div><div class="lightbox-title" id="lb-title"></div><div class="lightbox-desc" id="lb-desc"></div></div>
       <div class="lightbox-price" id="lb-price"></div>
     </div>
   </div>
 </div>
 
 <script>
+const WA="5548996205940",PIX="48984188182";
 const C="Pão, maionese caseira, ketchup, molho de panela, ";
 const dogs=[
 ["Dog Prensado 30CM",28,C+"4 salsichas, repolho, batata palha, queijo ralado, milho, ervilha e vinagrete"],
@@ -1171,7 +1171,7 @@ const dogs=[
 ["Dog Tradicional Simples",15,C+"1 salsicha, repolho, batata palha, queijo ralado, milho, ervilha, cenoura e vinagrete"]];
 const lanches=[["X Salada Econômico",12,15],["X Salada",18,20],["X Bacon",24,28],["X Calabresa",24,28],["X Egg",21,23],["X Coração",26,30],["X Frango",22,26],["X Burg",14,16]];
 const adic=[["Queijo",2],["Ovo",3],["Frango",5],["Cheddar",5],["Coração",10],["Hambúrguer",6],["Salsicha",2],["Batata Palha",2],["Calabresa",6],["Maionese Caseira",2],["Bacon",6]];
-const FOTO={"Dog Prensado 30CM":"dog-30cm","Dog Prensado":"xis-casa-batata-palha","Dog Prensado Frango":"xis-frango-cremoso","Dog Tradicional Duplo":"dog-duplo","Dog Tradicional Simples":"dog-simples","X Salada Econômico":"x-salada-economico","X Salada":"x-salada","X Bacon":"x-bacon","X Calabresa":"x-calabresa","X Egg":"x-egg","X Coração":"x-coracao","X Frango":"x-frango","X Burg":"x-burg"};
+const FOTO={"Dog Prensado 30CM":"dog-30cm","Dog Prensado":"dog-prensado","Dog Prensado Frango":"dog-frango","Dog Tradicional Duplo":"dog-duplo","Dog Tradicional Simples":"dog-simples","X Salada Econômico":"x-salada-economico","X Salada":"x-salada","X Bacon":"x-bacon","X Calabresa":"x-calabresa","X Egg":"x-egg","X Coração":"x-coracao","X Frango":"x-frango","X Burg":"x-burg"};
 const U1="https://images.unsplash.com/photo-1612392062631-94dd858cba88?auto=format&fit=crop&w=640&h=360&q=80",U2="https://images.unsplash.com/photo-1603064257174-8e5b6a5f0b1e?auto=format&fit=crop&w=640&h=360&q=80";
 const FB={"Dog Prensado 30CM":U1,"Dog Tradicional Duplo":U2,"Dog Tradicional Simples":U2};
 function phErr(el,n){
@@ -1179,13 +1179,30 @@ function phErr(el,n){
   else{const w=el.closest(".dish-card-image-wrap");if(w)w.remove();else el.remove();}
 }
 const zoomSvg='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>';
-const phSrc=(src,n,badge,price,desc)=>`<div class="dish-card-image-wrap zoomable" data-zoom-title="${n}" data-zoom-price="${price}" data-zoom-desc="${desc}"><img src="${src}" alt="${n}" width="800" height="600" onerror="phErr(this,'${n}')"><span class="dish-badge">${badge}</span><span class="zoom-hint">${zoomSvg}Ampliar</span></div>`;
-const ph=(n,badge,price,desc)=>phSrc(`fotos/${FOTO[n]}.jpg`,n,badge,price,desc);
+const ph=(n,badge,price,desc)=>`<div class="dish-card-image-wrap zoomable" data-zoom-title="${n}" data-zoom-price="${price}" data-zoom-desc="${desc}"><img src="fotos/${FOTO[n]}.jpg" alt="${n}" width="800" height="600" onerror="phErr(this,'${n}')"><span class="dish-badge">${badge}</span><span class="zoom-hint">${zoomSvg}Ampliar</span></div>`;
 const $=id=>document.getElementById(id);
 const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plusSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"></path></svg>';
 let cart=[],filter="Todos",sel={},cur=null;
+const ck={nome:"",tipo:"Entrega",end:"",pag:"PIX",troco:""};
 
+/* ===== Aberto / Fechado (horário de Brasília) =====
+   Abre Terça a Domingo, 18h às 01h. A madrugada pertence ao dia anterior:
+   madrugada de segunda (domingo à noite) = aberto; madrugada de terça = fechado. */
+function aberto(){
+  const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday),m=(+p.hour)*60+(+p.minute);
+  const abre=x=>x!==1; // segunda não abre
+  return (m>=18*60&&abre(d))||(m<60&&abre((d+6)%7));
+}
+function status(){
+  const o=aberto();
+  document.querySelectorAll("[data-st]").forEach(e=>{e.classList.toggle("open",o);e.classList.toggle("closed",!o);e.querySelector("b").textContent=o?"Aberto agora":"Fechado agora";});
+}
+
+/* ===== Cardápio ===== */
+const zp=l=>`${brl(l[1])} (M) · ${brl(l[2])} (G)`;
 function render(){
   $("filters").innerHTML=["Todos","Dogs","Lanches","Adicionais"].map(n=>`<button type="button" class="cat-pill ${n==filter?"active":""}" data-f="${n}">${n}</button>`).join("");
   let h="";
@@ -1194,15 +1211,23 @@ function render(){
   }
   if(filter=="Todos"||filter=="Lanches"){
     h+='<h2 class="cat-heading">Lanches</h2><div class="dishes-grid">'+lanches.map((l,i)=>{
-      const s=sel["l"+i],p=s=="M"?l[1]:s=="G"?l[2]:l[1],lbl=s?"Tamanho "+(s=="M"?"Médio":"Grande"):"A partir de";
-      const zp=s?brl(p):`${brl(l[1])} (M) · ${brl(l[2])} (G)`;
-      return `<article class="dish-card">${ph(l[0],"Lanches",zp,"Escolha o tamanho do pão.")}<div class="dish-card-body"><h3 class="dish-title">${l[0]}</h3><p class="dish-desc">Escolha o tamanho do pão.</p><div class="sz"><button type="button" class="${s=="M"?"on":""}" data-sz="l${i}|M">Médio<b>${brl(l[1])}</b></button><button type="button" class="${s=="G"?"on":""}" data-sz="l${i}|G">Grande<b>${brl(l[2])}</b></button></div><div class="warn" id="w-l${i}"></div><div class="dish-card-footer"><div class="dish-price-wrap"><span class="dish-price-label">${lbl}</span><span class="dish-price">${brl(p)}</span></div><button type="button" class="btn btn-primary btn-add-dish" data-add="l${i}">${plusSvg}<span>Adicionar</span></button></div></div></article>`;
+      const s=sel["l"+i],p=s=="G"?l[2]:l[1];
+      return `<article class="dish-card" data-card="l${i}">${ph(l[0],"Lanches",s?brl(p):zp(l),"Escolha o tamanho do pão.")}<div class="dish-card-body"><h3 class="dish-title">${l[0]}</h3><p class="dish-desc">Escolha o tamanho do pão.</p><div class="sz"><button type="button" class="${s=="M"?"on":""}" data-sz="l${i}|M">Médio<b>${brl(l[1])}</b></button><button type="button" class="${s=="G"?"on":""}" data-sz="l${i}|G">Grande<b>${brl(l[2])}</b></button></div><div class="warn" id="w-l${i}"></div><div class="dish-card-footer"><div class="dish-price-wrap"><span class="dish-price-label">${s?"Tamanho "+(s=="M"?"Médio":"Grande"):"A partir de"}</span><span class="dish-price">${brl(p)}</span></div><button type="button" class="btn btn-primary btn-add-dish" data-add="l${i}">${plusSvg}<span>Adicionar</span></button></div></div></article>`;
     }).join("")+"</div>";
   }
   if(filter=="Adicionais"){
     h+='<h2 class="cat-heading">Adicionais</h2><div class="dishes-grid">'+adic.map(a=>`<article class="dish-card ad-card"><span>${a[0]}</span><div class="dish-price">+${brl(a[1])}</div></article>`).join("")+'</div><p class="ad-note">Escolha os adicionais ao clicar em Adicionar em um dog ou lanche.</p>';
   }
   $("menu").innerHTML=h;
+}
+// atualiza o preço na hora, sem recarregar o cardápio
+function pickSize(k,s){
+  sel[k]=s;const l=lanches[+k.slice(1)],c=document.querySelector(`[data-card="${k}"]`);if(!c)return;
+  c.querySelectorAll("[data-sz]").forEach(b=>b.classList.toggle("on",b.dataset.sz.split("|")[1]==s));
+  c.querySelector(".dish-price-label").textContent="Tamanho "+(s=="M"?"Médio":"Grande");
+  c.querySelector(".dish-price").textContent=brl(s=="M"?l[1]:l[2]);
+  c.querySelector(".zoomable").dataset.zoomPrice=brl(s=="M"?l[1]:l[2]);
+  $("w-"+k).textContent="";
 }
 
 function item(k){
@@ -1214,83 +1239,117 @@ function item(k){
 const open=h=>{$("modal").innerHTML=h;$("ov").classList.add("show");};
 const close=()=>$("ov").classList.remove("show");
 function openLb(src,title,price,desc){
-  $("lb-img").src=src;
-  $("lb-img").alt=title;
-  $("lb-title").textContent=title;
-  $("lb-price").textContent=price||"";
-  $("lb-desc").textContent=desc||"";
-  $("lb").classList.add("show");
-  $("lb").setAttribute("aria-hidden","false");
+  $("lb-img").src=src;$("lb-img").alt=title;$("lb-title").textContent=title;$("lb-price").textContent=price||"";$("lb-desc").textContent=desc||"";
+  $("lb").classList.add("show");$("lb").setAttribute("aria-hidden","false");
 }
-function closeLb(){
-  $("lb").classList.remove("show");
-  $("lb").setAttribute("aria-hidden","true");
-}
+function closeLb(){$("lb").classList.remove("show");$("lb").setAttribute("aria-hidden","true");}
 
 function addModal(k){
   if(k[0]=="l"&&!sel[k]){$("w-"+k).textContent="Escolha Médio ou Grande primeiro.";return;}
   cur=k;const it=item(k);
-  open(`<h3>${it.nome}${it.tam?" · "+it.tam:""}</h3><div class="sub">Quer algum adicional?</div>`+adic.map((a,j)=>`<label class="opt"><input type="checkbox" data-j="${j}"><span>${a[0]}</span><b>+${brl(a[1])}</b></label>`).join("")+`<div class="tot"><span>Total</span><span id="mt">${brl(it.base)}</span></div><button type="button" class="btn btn-primary" style="width:100%;margin:0" data-confirm="1">Adicionar ao carrinho</button><button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px" data-close="1">Cancelar</button>`);
+  open(`<h3>${it.nome}${it.tam?" · "+it.tam:""}</h3><div class="sub">Quer algum adicional?</div>`+adic.map((a,j)=>`<label class="opt"><input type="checkbox" data-j="${j}"><span>${a[0]}</span><b>+${brl(a[1])}</b></label>`).join("")+`<div class="tot"><span>Total</span><span id="mt">${brl(it.base)}</span></div><button type="button" class="btn btn-primary" style="width:100%;margin:0" data-confirm="1">Adicionar à sacola</button><button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px" data-close="1">Cancelar</button>`);
 }
-
 function confirmAdd(){
   const it=item(cur),ex=[...document.querySelectorAll("#modal input:checked")].map(c=>adic[+c.dataset.j]);
-  const preco=it.base+ex.reduce((s,e)=>s+e[1],0),key=it.nome+it.tam+ex.map(e=>e[0]).join();
+  const key=it.nome+it.tam+ex.map(e=>e[0]).join();
   const ja=cart.find(c=>c.key==key);
-  ja?ja.qtd++:cart.push({key,nome:it.nome,tam:it.tam,ex:ex.map(e=>e[0]),preco,qtd:1});
+  ja?ja.qtd++:cart.push({key,nome:it.nome,tam:it.tam,base:it.base,ex,qtd:1,obs:""});
   close();upd();
 }
 
-const total=()=>cart.reduce((s,c)=>s+c.preco*c.qtd,0);
+/* ===== Sacola ===== */
+const unit=c=>c.base+c.ex.reduce((s,e)=>s+e[1],0);
+const total=()=>cart.reduce((s,c)=>s+unit(c)*c.qtd,0);
 function upd(){
   const q=cart.reduce((s,c)=>s+c.qtd,0);
-  $("cnt").textContent=q;
+  $("cnt").textContent=q+(q==1?" item":" itens");
   $("tot").textContent=brl(total());
-  const badge=$("cnt-nav");
-  badge.textContent=q;
-  badge.classList.toggle("empty",q===0);
+  $("cnt-nav").textContent=q;$("cnt-nav").classList.toggle("empty",q===0);
+  $("bar").classList.toggle("show",q>0);
+  document.body.classList.toggle("has-bar",q>0);
 }
-
 function cartModal(){
-  open(`<h3>Seu carrinho</h3>`+(cart.length?cart.map((c,i)=>`<div class="row"><div><strong>${c.qtd}x ${c.nome}${c.tam?" ("+c.tam+")":""}</strong>${c.ex.length?"<small>+ "+c.ex.join(", ")+"</small>":""}</div><div><strong>${brl(c.preco*c.qtd)}</strong><button type="button" data-rm="${i}">Remover</button></div></div>`).join("")+`<div class="tot"><span>Total</span><span>${brl(total())}</span></div><button type="button" class="btn btn-primary" style="width:100%;margin:0" data-send="1">Finalizar no WhatsApp</button>`:`<div class="sub">Carrinho vazio.</div>`)+`<button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px" data-close="1">Fechar</button>`);
+  const sc=$("modal").scrollTop;
+  if(!cart.length){open(`<h3>Sua sacola</h3><div class="sub">Sua sacola está vazia.</div><button type="button" class="btn btn-secondary" style="width:100%" data-close="1">Fechar</button>`);return;}
+  const seg=(attr,vals,on)=>`<div class="seg">`+vals.map(v=>`<button type="button" class="${v[0]==on?"on":""}" data-${attr}="${v[0]}">${v[1]}</button>`).join("")+`</div>`;
+  open(`<h3>Sua sacola</h3>`+cart.map((c,i)=>`<div class="ci"><div class="ci-h"><strong>${c.nome}${c.tam?" ("+c.tam+")":""}</strong><div class="qty"><button type="button" data-dec="${i}" aria-label="Diminuir">−</button><span>${c.qtd}</span><button type="button" data-inc="${i}" aria-label="Aumentar">+</button></div></div>`
+    +`<div class="ci-l"><span>${c.tam?"Lanche "+c.tam:"Valor"}</span><span>${brl(c.base)}</span></div>`
+    +c.ex.map(e=>`<div class="ci-l"><span>+ ${e[0]}</span><span>${brl(e[1])}</span></div>`).join("")
+    +`<input class="obs" type="text" data-obs="${i}" maxlength="140" placeholder="Observação (ex: sem cebola)" value="${esc(c.obs)}">`
+    +`<div class="ci-s"><span>${c.qtd}x</span><span>${brl(unit(c)*c.qtd)}</span></div></div>`).join("")
+    +`<div class="tot"><span>Total</span><span>${brl(total())}</span></div>`
+    +`<div class="ck"><h4>Seus dados</h4><label class="fld">Seu nome *<input type="text" data-ck="nome" autocomplete="name" placeholder="Como podemos te chamar?" value="${esc(ck.nome)}"></label>`
+    +seg("tipo",[["Entrega","🛵 Entrega"],["Retirada","🏪 Retirada"]],ck.tipo)
+    +`<label class="fld" id="f-end" ${ck.tipo=="Entrega"?"":"hidden"}>Endereço de entrega *<textarea data-ck="end" rows="2" autocomplete="street-address" placeholder="Rua, número, bairro e referência">${esc(ck.end)}</textarea></label>`
+    +`<h4>Pagamento</h4>`+seg("pag",[["PIX","PIX"],["Dinheiro","Dinheiro"],["Cartão","Cartão"]],ck.pag)
+    +`<label class="fld" id="f-troco" ${ck.pag=="Dinheiro"?"":"hidden"}>Troco para quanto?<input type="text" inputmode="decimal" data-ck="troco" placeholder="Ex: 50 (vazio = sem troco)" value="${esc(ck.troco)}"></label></div>`
+    +`<div class="err" id="err" role="alert"></div><button type="button" class="btn btn-whatsapp" style="width:100%;margin:0" data-send="1">Enviar pedido no WhatsApp</button><button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px" data-close="1">Fechar</button>`);
+  $("modal").scrollTop=sc;
 }
-
+function erro(msg,campo){
+  $("err").textContent=msg;
+  const f=document.querySelector(`[data-ck="${campo}"]`);if(f)f.focus();
+}
 function send(){
   if(!cart.length){cartModal();return;}
-  const m="*Pedido JRC Lanchonete*\n\n"+cart.map(c=>`${c.qtd}x ${c.nome}${c.tam?" - "+c.tam:""}${c.ex.length?"\n   Adicionais: "+c.ex.join(", "):""}\n   ${brl(c.preco*c.qtd)}`).join("\n")+"\n\n*Total: "+brl(total())+"*";
-  window.open("https://wa.me/5548996205940?text="+encodeURIComponent(m),"_blank");
+  const nome=ck.nome.trim(),end=ck.end.trim(),ent=ck.tipo=="Entrega";
+  if(!nome)return erro("Informe seu nome para enviar o pedido.","nome");
+  if(ent&&!end)return erro("Informe o endereço para entrega.","end");
+  let m="🧾 *Pedido JRC Lanchonete*\n\n";
+  cart.forEach(c=>{
+    m+=`*${c.qtd}x ${c.nome}${c.tam?" ("+c.tam+")":""}* — ${brl(unit(c)*c.qtd)}\n`;
+    c.ex.forEach(e=>m+=`   + ${e[0]} (${brl(e[1])})\n`);
+    if(c.obs.trim())m+=`   📝 Obs: ${c.obs.trim()}\n`;
+    m+="\n";
+  });
+  m+=`*Total: ${brl(total())}*\n\n👤 Nome: ${nome}\n`;
+  m+=ent?`🛵 Entrega\n📍 Endereço: ${end}\n`:`🏪 Retirada no local\n`;
+  m+=`💳 Pagamento: ${ck.pag}\n`;
+  if(ck.pag=="Dinheiro"){
+    const t=ck.troco.trim(),n=parseFloat(t.replace(/[^\d,.]/g,"").replace(",","."));
+    m+=t?`💵 Troco para: ${n>0?brl(n):t}`:`💵 Sem troco`;
+  }
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m.trim()),"_blank");
+}
+function copiarPix(btn){
+  const ok=()=>{btn.textContent="PIX copiado ✓";setTimeout(()=>btn.textContent="Copiar chave PIX",2200);};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(PIX).then(ok,fb);else fb();
+  function fb(){const t=document.createElement("textarea");t.value=PIX;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy");ok();}catch(e){btn.textContent="PIX: "+PIX;}t.remove();}
 }
 
 document.addEventListener("click",e=>{
   const z=e.target.closest(".zoomable");
-  if(z){
-    const img=z.querySelector("img");
-    if(img)openLb(img.src,z.dataset.zoomTitle,z.dataset.zoomPrice,z.dataset.zoomDesc);
-    return;
-  }
+  if(z){const img=z.querySelector("img");if(img)openLb(img.src,z.dataset.zoomTitle,z.dataset.zoomPrice,z.dataset.zoomDesc);return;}
   if(e.target.id=="lb"||e.target.closest("#lb-close")){closeLb();return;}
   const t=e.target.closest("button,.ov");if(!t)return;const d=t.dataset;
   if(t.id=="ov"&&e.target.id=="ov")close();
   if(d.f){filter=d.f;render();}
-  if(d.sz){const[k,s]=d.sz.split("|");sel[k]=s;const y=scrollY;render();scrollTo(0,y);}
+  if(d.sz){const[k,s]=d.sz.split("|");pickSize(k,s);}
   if(d.add)addModal(d.add);
   if(d.confirm)confirmAdd();
   if(d.close)close();
-  if(d.rm){cart.splice(+d.rm,1);upd();cartModal();}
+  if(d.inc!==undefined){cart[+d.inc].qtd++;upd();cartModal();}
+  if(d.dec!==undefined){const c=cart[+d.dec];c.qtd--;if(c.qtd<1)cart.splice(+d.dec,1);upd();cartModal();}
+  if(d.tipo){ck.tipo=d.tipo;t.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t));$("f-end").hidden=ck.tipo!="Entrega";$("err").textContent="";}
+  if(d.pag){ck.pag=d.pag;t.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t));$("f-troco").hidden=ck.pag!="Dinheiro";}
   if(d.send)send();
-  if(t.id=="ver"||t.id=="btn-open-cart-header")cartModal();
-  if(t.id=="fin")send();
+  if(d.pix)copiarPix(t);
+  if(t.id=="ver"||t.id=="fin"||t.id=="btn-open-cart-header")cartModal();
+});
+document.addEventListener("input",e=>{
+  const d=e.target.dataset;
+  if(d.ck){ck[d.ck]=e.target.value;const r=$("err");if(r)r.textContent="";}
+  if(d.obs!==undefined)cart[+d.obs].obs=e.target.value;
 });
 document.addEventListener("keydown",e=>{if(e.key=="Escape"){closeLb();close();}});
-
 document.addEventListener("change",e=>{
-  if(e.target.closest("#modal")&&$("mt")){
+  if(e.target.type=="checkbox"&&$("mt")){
     const it=item(cur);
     $("mt").textContent=brl(it.base+[...document.querySelectorAll("#modal input:checked")].reduce((s,c)=>s+adic[+c.dataset.j][1],0));
   }
 });
 
-render();upd();
+render();upd();status();setInterval(status,30000);
 </script>
 </body>
 </html>
